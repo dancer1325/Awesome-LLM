@@ -1,5 +1,373 @@
 [
   {
+    "title": "Language Denoising Objectives Extend the Value of Limited Data",
+    "authors": [
+      "Justin Lovelace",
+      "Christian Belardi",
+      "Srivatsa Kundurthy",
+      "Shriya Sudhakar",
+      "Kilian Q. Weinberger"
+    ],
+    "abstract": "Causal language modeling (CLM) became the dominant pretraining objective when high-quality training data was abundant relative to compute. Now that compute outpaces the supply of unique data, modern training recipes routinely repeat data, and under repetition CLM is prone to overfitting. In this work, we propose to supplement CLM with denoising objectives, such as span masking, which resample corruptions on every pass to resist overfitting. Through a scaling study across model sizes, unique data budgets, and repetition counts, we show that supplementing CLM with denoising objectives reduces overfitting by nearly half at a negligible cost in single-epoch training. Models can therefore train for more epochs on the same data and reach lower loss than with CLM alone. These gains carry over to downstream math reasoning when a small domain corpus is repeated during pretraining or midtraining. Supplementing CLM with denoising is a drop-in change that extends the value of limited data.",
+    "url": "https://arxiv.org/abs/2612.16107v1",
+    "arxiv_id": "2612.16107v1",
+    "published": "2026-12-10T04:42:31Z",
+    "categories": [
+      "cs.CL"
+    ]
+  },
+  {
+    "title": "Teaching Masked Diffusion Language Models to Say Nothing",
+    "authors": [
+      "Jacob Devasier"
+    ],
+    "abstract": "Masked diffusion language models (MDLMs) must fill every supplied mask position, even when the target text does not require every position to be filled. Without the ability to abstain from filling unnecessary positions, MDLMs fail almost completely at structured template infilling. Recent work addresses variable-length generation via special <expand> and <delete> tokens to resize the sequence, but dynamic resizing requires sequential edits and struggles when many sparse slots must be filled simultaneously. To address this, we keep the template fixed and introduce Token Abstention Training (TAT), which teaches MDLMs to fill unused mask positions with a dedicated null token (<|null|>). TAT achieves 100% schema compliance while filling entire templates in a single diffusion step, approaching a size-equivalent autoregressive model at 3.8x the throughput. Out-of-domain and cross-task transfer experiments demonstrate that TAT generalizes abstention capabilities across tasks and MDLMs. Code and data are available at https://github.com/JDevasier/token-abstention-training",
+    "url": "https://arxiv.org/abs/2612.16095v1",
+    "arxiv_id": "2612.16095v1",
+    "published": "2026-12-10T04:27:47Z",
+    "categories": [
+      "cs.CL",
+      "cs.LG"
+    ]
+  },
+  {
+    "title": "ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience",
+    "authors": [
+      "Heng Lu",
+      "Gang Liu",
+      "Hengtao Wu",
+      "Yuxuan Hu",
+      "Guoli Ye",
+      "Bo Ren",
+      "Xie Chen",
+      "Jian Xue",
+      "Huaming Wang",
+      "Jinyu Li"
+    ],
+    "abstract": "Language agents are expected to adapt to local procedures by reusing recorded experience instead of being retrained. When such an agent errs, end-to-end scores cannot tell whether it lacked the right experience or failed to use it. We study the second case: given relevant experience, does a model take the action it implies? Experience often records cases rather than rules, so the model must infer the rule and judge whether it applies. ExperienceReaderBench (ERB) contains 384 pairs of situations from 128 fictional teams that differ in one detail, such as who sent a request, and need different actions under a local rule; without memory, no run solves more than 4.2% of pairs. Giving the same rules as cases, explicit rules, principles or summaries to fourteen models, we find that following a rule does not imply inferring it: GPT-5.2 solves 78.9% of pairs given the rule but 34.6% given the cases (32.3% at its highest reasoning effort), and models that follow rules equally well differ by up to 38 points with facts and principles. With the relevant cases selected the best models solve over 90%, but none exceeds 82.6% with team-wide principles or 65.6% with a team summary, and labeling a rule as verified policy rather than experience changes accuracy by up to 20 points.",
+    "url": "https://arxiv.org/abs/2612.16090v1",
+    "arxiv_id": "2612.16090v1",
+    "published": "2026-12-10T04:23:02Z",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ]
+  },
+  {
+    "title": "Towards Membership Inference on the Pretraining Data of Diffusion Language Models",
+    "authors": [
+      "Yuanhong Huang",
+      "Huili Wang",
+      "Yufeng Ma",
+      "Yi Luo",
+      "Tao Qi"
+    ],
+    "abstract": "Diffusion language models (DLMs) generate text through iterative masked-token denoising and have emerged as a promising alternative to autoregressive language models (ARLMs). Like ARLMs, DLMs may memorize sensitive or copyrighted training data, creating an urgent need for practical auditing methods. However, to the best of our knowledge, no prior work has investigated pretraining membership inference for DLMs. To address this gap, we present DL-MIA, the first systematic framework for pretraining membership inference in DLMs. Our key insight is that DLM pretraining jointly shapes token preferences across sequence positions and denoising steps, yielding discriminative spatiotemporal membership signals. DL-MIA first selects salient tokens that capture distinctive, memorization-relevant content and then models the temporal evolution of their preferences relative to syntactically compatible alternatives. Moreover, we instantiate DL-MIA under both gray- and black-box settings by extracting observable positional and temporal signals for practical membership inference. Experiments across three DLMs and two datasets show that DL-MIA consistently achieves the highest AUC and reveals memorization behaviors unique to DLMs. Code, data and appendix are available at https://github.com/wanghl21/DL-MIA",
+    "url": "https://arxiv.org/abs/2612.16080v1",
+    "arxiv_id": "2612.16080v1",
+    "published": "2026-12-10T04:10:14Z",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "Video-CER: Annotation-Free Grounded Video Understanding via Counterfactual Evidence Rewards",
+    "authors": [
+      "Yeyao Tao",
+      "Liaoyaqi Wang",
+      "Elias Stengel-Eskin",
+      "Hong Xu"
+    ],
+    "abstract": "Video question answering models often answer correctly without revealing where in the video the answer is supported, making predictions hard to verify. Temporal grounding tries to address this, but training it typically relies on temporal annotations that are expensive, noisy, and hard to scale. We propose Video-CER (Video understanding with Counterfactual Evidence Rewards), a reinforcement learning framework that learns grounding from question-answer labels alone. During Group Relative Policy Optimization (GRPO) training, the policy cites temporal segments alongside its answer, and a frozen evidence scorer evaluates them with two counterfactual rewards. The sufficiency reward favors segments that alone support the answer, and the necessity reward favors segments whose removal weakens support for the answer. Across grounded VideoQA, temporal grounding, and general VideoQA benchmarks, Video-CER improves localization without any temporal supervision: over the base model, grounded answer accuracy improves by 7.6 points on NExT-GQA and 7.2 points on ReXTime.",
+    "url": "https://arxiv.org/abs/2612.16076v1",
+    "arxiv_id": "2612.16076v1",
+    "published": "2026-12-10T04:03:17Z",
+    "categories": [
+      "cs.CV",
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ]
+  },
+  {
+    "title": "A Four-Layer Neurosymbolic Hyperontology Architecture for Local Retrieval-Augmented Generation: Integrating Syntactic n-Grams, Soft Cosine Similarity, Meaning-Text Lexical Functions, and Arithmetic Congruence Indexing",
+    "authors": [
+      "Christian Efra\u00edn Maldonado-Sifuentes",
+      "Olga Kolesnikova",
+      "Grigori Sidorov",
+      "Alexander Gelbukh",
+      "Ildar Batyrshin"
+    ],
+    "abstract": "Retrieval-Augmented Generation (RAG) with local language models faces a structural trade-off: flat lexical chunking preserves surface wording on single-document lookup but loses n-ary clinical co-occurrence and cross-study synthesis, whereas pairwise knowledge graphs fragment multi-argument mechanisms and conflate opposite polarities. We present a Four-Layer Neurosymbolic Hyperontology Architecture (auto-hyperontology v0.5.0) governed by a formal Orthogonality Invariant partitioning four symbolic representational tiers (not neural network layers): (i) Layer 1, dependency-based syntactic n-grams (sn-grams) serialized via bifurcated bracket-and-comma metalanguage and scored with a Positive Semi-Definite (PSD) Soft Cosine Measure; (ii) Layer 2, canonicalization via 65 Simple Standard Meaning-Text Theory (MTT) Lexical Functions (LFs) with bilingual support-verb promotion, polarity tagging, and symbolic-domain bypass; (iii) Layer 3, attributed n-ary hyperedges with polarity-preserving canonical merging; and (iv) Layer 4, lossless Chinese Remainder Theorem (CRT) congruence keys over coprime moduli (997, 97, 31, 13), prime-jump traversal, normalized scoring R_lambda, and token-budgeted attribute pruning. We evaluate on PubMedQA across two teacher compilers (qwen38flash and medgemma2:26b) and run a five-system ablation across standard PubMedQA, multi-hop synthesis, and adversarial refusal using independent model families (Teacher: medgemma2:26b, Student: intuyt:macro, Blind Judge: qwen3:30b-a3b). On standard PubMedQA, the full four-layer model achieves ~94% Faithfulness, ~96% Correctness, and 100% Decision Accuracy, outperforming BM25 (~82%/82%/83%) and v0.4.0 (~76%/77%/100%) while collapsing 95% bootstrap CIs from +/-25% to +/-3%, reaching 91.7% multi-hop correctness (+10.0 pts over BM25) and Pareto-dominating v0.4.0 and the cosine-only (S=I) ablation at ~96% composite quality.",
+    "url": "https://arxiv.org/abs/2612.16054v1",
+    "arxiv_id": "2612.16054v1",
+    "published": "2026-12-10T03:47:35Z",
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+    ]
+  },
+  {
+    "title": "GUIDE: Error-Guided Masking for Diffusion Refinement of Autoregressive Drafts",
+    "authors": [
+      "Vedanth Ramanathan",
+      "Shiva Soundappan",
+      "Shyamak Singh"
+    ],
+    "abstract": "A mistake early in a language model's worked math solution can carry through to the final answer. Speculative Refinement (SpecRef), our state-of-the-art baseline, hides parts of the draft so a diffusion model can fill them in and repair the solution. It edits every draft and hides most of each one, which gives the editor room to make repairs and puts correct answers at risk. This raises two questions: which tokens should the editor rewrite, and which drafts should it edit at all? On development drafts, giving the editor room to revise steps that depended on the first error led to more repairs. We introduce GUIDE, which keeps the same drafter and editor and uses a language model judge to answer both questions. GUIDE leaves a draft unchanged when the judge finds no usable wrong line, and otherwise rewrites from that line to the end. On all 1,319 GSM8K test problems, GUIDE reached 62.3% accuracy versus 55.0% for SpecRef and 51.6% for entropy at the same token count on each draft. GUIDE broke 26 correct drafts versus 112 for SpecRef. Learned line routers and a draft gate also reduced breaks relative to SpecRef without calling the judge at inference. On code, we test how selective masking affects programs that already pass their tests.",
+    "url": "https://arxiv.org/abs/2612.16051v1",
+    "arxiv_id": "2612.16051v1",
+    "published": "2026-12-10T03:41:44Z",
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.LG"
+    ]
+  },
+  {
+    "title": "STextGrad: Stable TextGrad for Open-Ended Generation via Textual Gradient Magnitudes and Batch Gradient Accumulation",
+    "authors": [
+      "Bo Yang",
+      "Christopher Malon",
+      "Bing Bai",
+      "Konosuke Temmei",
+      "Masahiro Kubo",
+      "Martin Renqiang Min"
+    ],
+    "abstract": "TextGrad casts prompt optimization as a textual analogue of stochastic gradient descent, and reports strong results under mini-batch optimization on tasks such as question answering and code generation. However, when TextGrad is applied to open-ended text generation with small batch sizes, we observe unstable optimization dynamics, particularly witnessed by the prompt length. A larger batch size may mitigate this instability, but may fail to accumulate the gradient feedback across the many examples for optimal reward. To address these issues, we propose Stable TextGrad (STextGrad), which leverages gradient magnitudes and batch gradient accumulation to prioritize the most significant textual feedback during optimization. On medical text simplification (Med-EASi) and clinical text summarization (MIMIC-CXR and MIMIC-III) with batch size 100, STextGrad outperforms vanilla TextGrad and competitive prompt optimization baselines on various metrics including SARI, F1CheXbert, and F1RadGraph, respectively.",
+    "url": "https://arxiv.org/abs/2612.16044v1",
+    "arxiv_id": "2612.16044v1",
+    "published": "2026-12-10T03:32:52Z",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "DR-Detect: Distributionally Robust Optimization for Machine-Generated Text Detection",
+    "authors": [
+      "Zhe Luo",
+      "Di Wu",
+      "Xuezheng Liu",
+      "Miao Hu",
+      "Guocong Quan"
+    ],
+    "abstract": "The growing use of large language models to create social media content highlights the need for machine-generated text detectors that remain effective across varying distributions. However, existing training-based detectors often struggle to generalize beyond their training distribution, with substantial performance drops under distribution shift. To address this limitation, we propose DR-Detect, a detection method based on Constrained Distributionally Robust Optimization (CDRO). CDRO models the worst-case risks for human-written and machine-generated text within separate KL uncertainty sets to formulate a constrained robust risk minimization objective. We optimize this objective by combining KL-constrained inner maximization with primal--dual updates to improve generalization and robustness under distribution shift. To evaluate generalization under such shifts, we construct M3GT-Bench, which spans four languages, six domains, and eight model families, with generation, polishing, and rewriting tasks evaluated across five text-length settings and four types of attack. Experiments on M3GT-Bench demonstrate improved generalization across diverse distribution shifts, with DR-Detect achieving an absolute improvement of 14.3% in average TPR@5% over the strongest baseline.",
+    "url": "https://arxiv.org/abs/2612.16010v1",
+    "arxiv_id": "2612.16010v1",
+    "published": "2026-12-10T02:23:08Z",
+    "categories": [
+      "cs.CL"
+    ]
+  },
+  {
+    "title": "EpiParamAgent: Automating Systematic Reviews of Epidemiological Parameters",
+    "authors": [
+      "Haoyang Yan",
+      "Zengyang Shao",
+      "Yuan Bai",
+      "Dong Li",
+      "Guanhua Chen",
+      "Eric HY Lau",
+      "Petter Holme",
+      "Zhen Wang",
+      "Yanqing Hu",
+      "Benjamin J. Cowling",
+      "Jay Pan",
+      "Shuyue Hu",
+      "Zhanwei Du"
+    ],
+    "abstract": "Timely estimates of epidemiological parameters, such as serial interval and reproduction number, are critical for informing public health decisions, particularly during disease outbreaks. However, systematic reviews used to synthesize these parameters remain labor-intensive and time-consuming. Here, we developed EpiParamAgent, a large language model (LLM)-based agent that automates the systematic review workflow from a user-specified Boolean query to final parameter estimation, without human intervention. Evaluated on 22 published systematic reviews of COVID-19 and mpox, collectively comprising 12,758 records, EpiParamAgent completed each review workflow within hours, while producing parameter estimates that closely matched those reported in the source reviews. For COVID-19, the mean absolute errors were 0.19 days for serial interval, 0.47 for reproduction number, and 0.54 percentage points for fatality rate; the corresponding errors for mpox were 1.20 days, 0.02, and 1.54 percentage points, respectively. EpiParamAgent identified most studies included in the source reviews while substantially reducing screening workload, and parameter estimates improved further when it was supplied with the source-review study sets. Together, these findings indicate that LLM-based agents could enable timely, continuously updated evidence synthesis while allowing experts to focus on domain-specific judgment, interpretation, and validation.",
+    "url": "https://arxiv.org/abs/2612.16120v1",
+    "arxiv_id": "2612.16120v1",
+    "published": "2026-12-10T04:52:13Z",
+    "categories": [
+      "cs.AI",
+      "cs.IR"
+    ]
+  },
+  {
+    "title": "Don't Waste Tokens: Relaxed Resampling Speculative Decoding (RRSD) for Autoregressive Image Generation",
+    "authors": [
+      "Juhyung Ha",
+      "Yu Wang",
+      "Frangil M Ramirez",
+      "David J Crandall"
+    ],
+    "abstract": "Speculative decoding accelerates autoregressive image generation by verifying several proposed tokens in a single forward pass. At the first rejection, standard speculative decoding commits a replacement and ends the pass because predictions for later positions were computed using the rejected token. We introduce Relaxed Resampling Speculative Decoding (RRSD), which uses visual token similarity to decide when verification can continue. RRSD draws replacement candidates from the target distribution and commits the first one sufficiently similar to the rejected token in the visual codebook. It then verifies later proposals using the predictions from the same pass, relaxing exact sampling from the target distribution. We evaluate RRSD with both self-speculative and draft-based decoding. On MS-COCO, self-speculative RRSD achieves speedups of 6.06$\\times$ on LlamaGen-XL and 6.25$\\times$ on Lumina-mGPT over standard autoregressive decoding. On LlamaGen-XL, all four image quality scores improve even though the target model assigns lower likelihood to the generated tokens. On Lumina-mGPT, prompt alignment and aesthetic quality remain comparable to autoregressive decoding, while preference scores decline.",
+    "url": "https://arxiv.org/abs/2612.16102v1",
+    "arxiv_id": "2612.16102v1",
+    "published": "2026-12-10T04:36:13Z",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "CUPA: Direct Uplift Learning with LLM Counterfactual Profiles for Advertiser Rebate Allocation",
+    "authors": [
+      "Ke Chen",
+      "Kai Wang",
+      "Boning Xu",
+      "Yi Mao",
+      "Xin Zhu",
+      "Jie He",
+      "Zhangang Lin",
+      "Ching Law",
+      "Xiaosong Han"
+    ],
+    "abstract": "Online platforms widely use incentives to influence user decisions, making uplift modeling key to identifying individuals whose behavior is most likely to change under an intervention. Existing studies mainly focus on consumer-facing promotions such as coupons, discounts, and cashback. In contrast, we study a less-explored advertiser-side incentive setting, where an advertising platform encourages advertisers to adopt budget-increase recommendations through pop-up reminders and conditional rebates on advertising expenditure. The resulting decision requires identifying advertisers whose adoption is genuinely increased by the incentive, rather than those who would adopt naturally, despite sparse outcomes and absent counterfactual feedback. We propose CUPA, an LLM-augmented uplift learning framework. CUPA introduces a direct post-incentive response-uplift decomposition, which jointly predicts the adoption probability under incentive and the conditional average treatment effect through separate response and uplift heads. This parameterization makes uplift an explicit learning target rather than a noisy difference between independently estimated potential outcomes. To supervise the otherwise unobserved uplift, we use an LLM to reason about each advertiser under incentivized and non-incentivized scenarios and construct paired counterfactual response profiles. We further refine the LLM-induced pairwise preferences using factual residuals from a cross-fitted doubly robust score, producing dense yet behaviorally grounded supervision for the uplift head. We evaluate CUPA on 1,074,601 industrial advertiser-incentive records and further validate it on IHDP, a semi-synthetic benchmark with ground-truth treatment effects. CUPA consistently outperforms baselines on industrial uplift prioritization and achieves the best treatment-effect estimation and ranking among compared methods on IHDP.",
+    "url": "https://arxiv.org/abs/2612.16098v1",
+    "arxiv_id": "2612.16098v1",
+    "published": "2026-12-10T04:31:18Z",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ]
+  },
+  {
+    "title": "ExFlow: Learning Executable Control Plans through Rollout-Grounded Training across Diverse World Models",
+    "authors": [
+      "Jiaxiang Zhou",
+      "HaoRan Wang",
+      "Qiyuan Zhang",
+      "Xiao Liu",
+      "Yiqun Zhou",
+      "Fanqi Kong",
+      "Dehai Zhao",
+      "Ruoxiang Li",
+      "Ziming Zhao"
+    ],
+    "abstract": "Effective visual planning with limited candidate budgets requires both executable control plans and goal-conditioned proposals that lead to favorable outcomes. We present ExFlow, a two-stage rollout-grounded framework for frozen action-conditioned world models. Stage 1 learns compact executable plans through a trajectory recognizer and history-aware decoder, supervised by action reconstruction and recursive multi-step rollouts. With this interface fixed, Stage 2 trains a goal-conditioned Flow through complete candidate rollouts, combining soft best-of-$N$ optimization with Flow Matching and paired-teacher regularization. At inference, ExFlow generates candidates in parallel, evaluates their predicted consequences, and executes the lowest-cost plan with observation feedback. On PushT, interface grounding reduces held-out recursive trajectory and endpoint errors by 59.8% and 74.7%, respectively. With the grounded interface fixed, proposal grounding raises Reacher success from 90.0% to 98.8%, averaged equally over candidate budgets $N \\in \\{2, 4, 8, 16, 32\\}$. Across five LeWM tasks, ExFlow achieves 98.37% macro-average success, outperforming all compared methods on every task. On four tasks, it delivers $61.8\\times$ to $84.0\\times$ speedups over LeWM+CEM in batch-amortized cumulative online inference time. Adaptations to DINO-WM and JEPA-WM further demonstrate strong control performance and substantially reduced inference costs across diverse world-model architectures.",
+    "url": "https://arxiv.org/abs/2612.16079v1",
+    "arxiv_id": "2612.16079v1",
+    "published": "2026-12-10T04:09:08Z",
+    "categories": [
+      "cs.RO",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "What Is a Domain Theory Worth? Data Efficiency of Rule-Compiled Networks Trained by Abductive Local Credit",
+    "authors": [
+      "Diego Armando Resendez Prado"
+    ],
+    "abstract": "Many problems come with expert rules but few labelled examples. We ask what such rules are worth to a neural network, measured in data, parameters and computation. Rules written as AND/OR/m-of-n theories are compiled into a network whose units carry a learned certainty and a possibly non-monotone verdict. The network is trained by abductive local credit: the repair logic of symbolic theory revision assigns targets to its rule units, example by example, and each unit learns toward its target with a local delta rule. No gradient is propagated during training; the feedback weights are initialised once with a single backward pass over at most 64 examples. In ten preregistered studies and a preregistered re-analysis, on promoters, splice junctions, tic-tac-toe, the MONK problems and three UCI domain theories held out from the method's development, we separate what supplying the theory is worth from what the training adds. The rule-compiled network crossed the 80, 85 and 90% accuracy thresholds first in significantly more splits in all 18 comparisons with models trained only on data, with 1.3 to 10 times fewer labelled examples (median 5), but at 10 to 20 examples the theory itself contributes substantially: on three of five domains the theory alone beat every trained model. On the same compiled network, local credit was 7.3 points more accurate than tuned backpropagation on splice with 20 examples and 12.7 points with corrupted antecedents; tuned backpropagation was more accurate on two low-data MONK conditions. The advantage narrows as training sets grow. Stopping once the training predictions stabilise cuts computation up to tenfold. All comparisons resample fixed benchmarks; with a test corrected for the overlap between splits, none of seven selected accuracy contrasts was significant, so they describe these benchmarks rather than new samples.",
+    "url": "https://arxiv.org/abs/2612.16069v1",
+    "arxiv_id": "2612.16069v1",
+    "published": "2026-12-10T03:56:45Z",
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.NE"
+    ]
+  },
+  {
+    "title": "How to Train Your Recommender: Ensuring Long-term Fairness",
+    "authors": [
+      "Tahsin Alamgir Kheya",
+      "Thommen George Karimpanal",
+      "Mohamed Reda Bouadjenek",
+      "Sunil Aryal"
+    ],
+    "abstract": "Recommendation systems shape our online experience by filtering vast item spaces based on our preferences. However, these systems can inadvertently manifest societal biases, especially as user item interactions evolve over time, e.g., as users repeatedly engage with biased recommendations or as exposure patterns shift due to feedback loops. While most research on fair recommendation systems relies on static fairness solutions such as regularization or re-ranking, fairness in recommendations is inherently dynamic. Indeed, as interactions unfold, bias can accumulate and diverge within the training data, which the model may internalize, ultimately leading to recommendations that compound unfairness. Existing temporal fairness methods tend to address either consumer-side or provider-side fairness in the recommendations. Additionally, they can overlook bias in certain item categories, making their fairness schemes too shallow. In this work, we introduce a temporal, category-aware fairness constraint designed to mitigate bias as it emerges and evolves throughout the recommendation trajectory. Our method integrates fairness objectives into reinforcement-learning-based recommenders, enabling explicit long-term control over exposure patterns across both sensitive user groups and item categories. We evaluate our approach across multiple datasets, including ML100K, ML1M, and a curated genre-enhanced LastFM1K dataset, and across several recommendation models. Our results show that the proposed method effectively reduces stereotypical biases while maintaining high recommendation quality.",
+    "url": "https://arxiv.org/abs/2612.16045v1",
+    "arxiv_id": "2612.16045v1",
+    "published": "2026-12-10T03:33:28Z",
+    "categories": [
+      "cs.IR",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "CreSTAL: An In Silico Reinforcement Learning Environment for Targeted Materials Editing",
+    "authors": [
+      "Jordan Madison",
+      "Amandeep Gupta",
+      "Piyush Jha",
+      "Vijay Ganesh"
+    ],
+    "abstract": "We present CreSTAL, an in silico reinforcement learning environment for training language models to edit crystalline materials toward desired properties, together with an open dataset of 2.61 million computed edit evaluations. The environment connects structured proposals to composition checks, learned-force relaxation, and property prediction, recording the outcomes used to construct scalar rewards. We study supervised fine-tuning followed by single-edit RL for four open language models, evaluating successive editing on 1,000 held-out materials with a $1.4 \\pm 0.05$ eV band-gap target. Qwen3-4B improves from 111 to 148 target hits, while other models show smaller gains or declines. Two Qwen reward variants reach 156 and 157 hits, compared with 143 for CDVAE latent-space optimization. The released resource contains raw and curated candidate views, starting structures, historical demonstrations, and training-ready conversations. Together, CreSTAL and its dataset provide infrastructure for studying property-directed materials-editing policies and their rewards.",
+    "url": "https://arxiv.org/abs/2612.16035v1",
+    "arxiv_id": "2612.16035v1",
+    "published": "2026-12-10T03:19:49Z",
+    "categories": [
+      "cs.LG",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "The Answer Lies Within: Inferring Hidden Physics from a World Model's Own Jacobian",
+    "authors": [
+      "Chenxu Zhang",
+      "Yirui Yuan",
+      "Chenyang Zheng",
+      "Wolin Liang",
+      "Chen Li",
+      "Zhanpeng Jin",
+      "Yang Gao"
+    ],
+    "abstract": "Latent world models plan by predicting action outcomes, but in a new environment, physical properties such as mass and friction cannot be read from images, and predictions degrade. Existing adaptation methods can raise planning success without reliably using evidence from the current environment. We ask what a world model lacks. Analyzing trained models, we find that it lacks conditions, not laws: adjusting only the environment condition of a frozen predictor is comparable to retraining it and recovers the error reduction obtained with the true physical parameters, and the model's own local response to the condition indicates how to correct it. JaCA uses the model's Jacobian with respect to an environment latent to turn each prediction residual into a linear constraint, aggregates the constraints into a closed-form Gaussian estimate, and conditions the full nonlinear predictor on it. Training through this inference shapes the model's sensitivities for identification, without a separate context encoder or physical labels. The resulting adaptation is order-invariant and improves as evidence accumulates. Across Reacher, Two-Puck, PushT, and PointMaze, JaCA reaches mean planning success of 58.2% and 60.5% with two and four interactions, exceeding the strongest baseline by 7.9 and 9.6 points, respectively. With four interactions on Reacher, it recovers 96.6% of the prediction gain available with known physics.",
+    "url": "https://arxiv.org/abs/2612.16033v1",
+    "arxiv_id": "2612.16033v1",
+    "published": "2026-12-10T03:19:31Z",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ]
+  },
+  {
+    "title": "Understanding Neural Network Reparameterization in Geophysical Inversion from an Optimization Perspective",
+    "authors": [
+      "Anran Xu",
+      "Lindsey J. Heagy",
+      "Kamran Karimi",
+      "Doug Schouten"
+    ],
+    "abstract": "Neural network reparameterization methods, also called test-time learning (TTL) methods or implicit neural representation methods, have recently emerged as a promising approach for geophysical inversion. These methods provide implicit regularization effects, that can complement explicit regularization. Previous studies have focused on effective neural network architectures, but how these methods learn during an inversion has received little attention. Drawing on studies of implicit regularization in supervised learning, we show that the benefits of TTL come not only from the inductive bias of the network but also from the implicit bias of the optimizer. We find that the learning rate can be tuned to control smoothness of boundaries and compactness of target in inverted geophysical models. We compare sharpness values (curvature of the loss landscape at a limit) and show the catapult effect (loss increases at beginning of learning, before decreasing and converging). We find that a larger learning rate tends to cause the optimization to land in a flatter minimum and that flatter minima are associated with sharper boundaries of the recovered target. We argue that the effect of a large learning rate is associated with two-phase learning, which is a process that allows the optimization to escape a sharp region, which is observed and explained in supervised learning methods. We also find that positional encoding introduces an inductive bias that affects the convergence rate and the features recovered. We test our hypotheses using synthetic examples in three-dimensional muon tomography surveys, two-dimensional direct current resistivity surveys, and two-dimensional seismic tomography surveys.",
+    "url": "https://arxiv.org/abs/2612.16121v1",
+    "arxiv_id": "2612.16121v1",
+    "published": "2026-12-10T04:52:25Z",
+    "categories": [
+      "cs.LG",
+      "physics.geo-ph"
+    ]
+  },
+  {
+    "title": "APRO-MoE: Adaptive Precision Offloading for Efficient SSD-backed MoE Serving",
+    "authors": [
+      "Wei Xiong",
+      "Jie Zhang",
+      "Zitao Wang",
+      "Yang Tian",
+      "Weihang Ouyang"
+    ],
+    "abstract": "When the expert weights of a mixture-of-experts (MoE) model exceed the combined capacity of CPU and GPU memory, uniformly lowering their precision can degrade model quality, while loading whole experts from SSD on demand can stall inference. The latter problem is particularly pronounced during prefill and concurrent decoding, when a single forward pass may activate more experts than memory can hold. We present APRO-MoE, an adaptive precision offloading system for local MoE inference. Its nested weight representation keeps an executable low-precision base for every expert in memory, so only precision upgrades require SSD reads, and only the missing refinement data are fetched. We design a policy that uses recent routing history to select experts for higher precision by accumulated gating weight and gives frequently invoked experts within that set priority on the GPU. Our CPU and GPU kernels operate on the nested representation, increasing parallelism for small batches and reusing reconstructed weights across tokens in larger batches. On Qwen3.5-122B-A10B and Qwen3.5-397B-A17B, APRO-MoE delivers $10.0$--$20.9\\times$ the request-level prefill throughput and $2.1$--$2.6\\times$ the single-request decode rate of the fastest evaluated SSD offloading baseline for each metric and setting. At 16 concurrent requests, its aggregate output throughput reaches $19.75\\times$ and $9.86\\times$ that of the fastest evaluated baseline on the two models, respectively. On MMLU and HellaSwag, APRO-MoE's scores are within 0.3 percentage points of the uniform high-precision baseline in our quality evaluation setting.",
+    "url": "https://arxiv.org/abs/2612.16084v1",
+    "arxiv_id": "2612.16084v1",
+    "published": "2026-12-10T04:13:41Z",
+    "categories": [
+      "cs.LG",
+      "cs.AR"
+    ]
+  },
+  {
+    "title": "Stand Alone, Improve Together: Distributed Error-Aware Collaborative Inference for Edge Large Language Models",
+    "authors": [
+      "Feiye Ye",
+      "Ningning Ding"
+    ],
+    "abstract": "Large language models are increasingly expected to run on edge and personal devices, where low-bit quantization enables local inference under constrained resource budgets. However, aggressive quantization degrades accuracy, and recovering this loss often places extra compensation computation back on the same constrained device. Collaborative inference with external devices offers a promising auxiliary path, but existing methods typically split the critical forward path or keep quantization-error recovery on the constrained device. To address such blocking and overhead limitations, we propose Distributed Error-Aware Collaborative Inference (DEAC), a collaborative inference framework that derives asynchronous auxiliary compensation from quantization errors to recover accuracy. The main device runs the quantized model without waiting, while auxiliary devices compute correction signals for later-layer injection. Concretely, DEAC builds first-order MLP corrections from quantization errors, selects layers with large error impact under auxiliary resource budgets, and learns cross-layer mappings that adapt asynchronous corrections to later injection points. Experiments on low-bit quantized language models show that DEAC reduces perplexity by 33.9% on WikiText-2 and 34.6% on C4, and improves average zero-shot accuracy by 6.49% over raw quantized models.",
+    "url": "https://arxiv.org/abs/2612.16026v1",
+    "arxiv_id": "2612.16026v1",
+    "published": "2026-12-10T03:06:59Z",
+    "categories": [
+      "cs.LG"
+    ]
+  },
+  {
     "title": "Linear? Representation? Hypothesis?",
     "authors": [
       "Benjamin Heinzerling",
